@@ -1,1 +1,0 @@
-A client library exists for JavaScript & TypeScript, with more to follow.
