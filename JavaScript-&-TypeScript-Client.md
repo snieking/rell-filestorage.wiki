@@ -1,0 +1,1 @@
+A client library exists for JavaScript & TypeScript. See [client](https://github.com/snieking/rell-filestorage/blob/master/client/README.md) for more information.
