@@ -1,6 +1,8 @@
 # Overview
 A filehub can contain multiple filechains. A filechain is where the data is actually stored.
 
+## Chromia
+A Chromia filechain runs on Chromia and has a high level of persistence. Storing files in a Chromia Filechain is more expensive than to store it in a common filechain.
 
 ## Common
 A common filechain can be run by anyone with a Chromia wallet. Storing files in a common filechain doesn't guarantee the same level of persistence and high availability as the Chromia filechain, but it is cheaper.
