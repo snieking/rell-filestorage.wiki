@@ -5,7 +5,7 @@ A filehub can contain multiple filechains. A filechain is where the data is actu
 A Chromia filechain runs on Chromia and has a high level of persistence. Storing files in a Chromia Filechain is more expensive than to store it in a common filechain.
 
 ## Common
-A common filechain can be run by anyone with a Chromia wallet. Storing files in a common filechain doesn't guarantee the same level of persistence and high availability as the Chromia filechain, but it is cheaper. Higher level of availability can be specified when storing files in the common filechain by specifying replicas.
+A common filechain can be run by anyone with a Chromia wallet, the idea is that it should be as easy as spinning up a docker container, and then applying to join the common filechain pool. Storing files in a common filechain doesn't guarantee the same level of persistence and high availability as the Chromia filechain, but it is cheaper. Higher level of availability can be specified when storing files in the common filechain by specifying replicas.
 
 1. The user hosts and registers their common filechain in a filehub.
 2. The filehub keep tracks of the filechain and keeps track of how much data has been allocated in the filechain.
