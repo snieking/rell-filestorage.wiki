@@ -80,4 +80,102 @@ Requests payment for data stored in a Filechain that the user hosts.
 You may only request payments for data that has been persisted at least a month ago.
 ----
 
+## Billing Queries
+
+### get_vouchers(descriptor_id: byte_array)
+
+----
+Returns a list of vouchers purchased by the user.
+----
+
+```
+[
+  {
+    "timestamp: "",
+    "plan": "CHROMIA",
+    "asset": "CHR",
+    "amount": 100
+  }
+]
+```
+
+### has_active_voucher_for_timestamp(descriptor_id: byte_array, timestamp, voucher_plan: text)
+
+---
+Returns a boolean of whether or not the user has an active voucher.
+---
+
+## Storage Operations
+
+### allocate_file(descriptor_id: byte_array, name, total_bytes: integer, plan_to_use: text)
+
+----
+----
+
+### allocate_chunk(descriptor_id: byte_array, name, hash: byte_array, chunk_size: integer, idx: integer)
+
+----
+----
+
+## Storage Queries
+
+### get_file_location(descriptor_id: byte_array, name)
+
+----
+----
+
+### get_file_chunks(descriptor_id: byte_array, name)
+
+----
+----
+
+### get_file_names(descriptor_id: byte_array)
+
+----
+----
+
+### get_allocated_bytes(descriptor_id: byte_array)
+
+----
+----
+
+### get_allocated_mb_in_filechain(brid: byte_array)
+
+----
+----
+
+### get_paid_allocated_mb_in_filechain(brid: byte_array, current_time: timestamp)
+
+----
+----
+
+### get_files_belonging_to_active_voucher_in_brid_after_timestamp(brid: byte_array, stored_at: timestamp, current_time: timestamp, page_size: integer)
+
+----
+----
+
+### get_all_migratable_chunks_by_file(brid: byte_array, name, timestamp, current_time: timestamp)
+
+----
+----
+
+## Migration Operations
+
+### migrate_file(descriptor_id: byte_array, name, timestamp, from_chain: byte_array)
+
+----
+----
+
+### mark_file_migrated(descriptor_id: byte_array, name, timestamp, from_chain: byte_array)
+
+----
+----
+
+## Migration Queries
+
+### get_active_filechain_for_hash_in_disabled_filechain(hash: byte_array, brid: byte_array)
+
+----
+----
+
 # Filechain
