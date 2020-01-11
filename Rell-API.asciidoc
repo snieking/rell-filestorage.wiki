@@ -226,3 +226,9 @@ and checked so that the hash has been allocated in the Filehub already, and also
 ----
 Retrieves the chunk data of a provided hash.
 ----
+
+### chunk_hash_exists(hash: byte_array)
+
+----
+Returns a boolean of whether or not the hash already exists in the Filechain.
+----
