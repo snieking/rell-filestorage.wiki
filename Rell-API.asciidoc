@@ -70,7 +70,14 @@ The user is eligible for a new voucher as long as the user doesn't have an activ
 or the active one is about to expire in a day.
 
 Two plans are available: COMMON and CHROMIA.
+----
 
+### request_payment(descriptor_id: byte_array)
+
+----
+Requests payment for data stored in a Filechain that the user hosts.
+
+You may only request payments for data that has been persisted at least a month ago.
 ----
 
 # Filechain
