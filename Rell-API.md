@@ -1,8 +1,6 @@
 # Filehub
 
-## Admin
-
-### Operations
+## Admin Operations
 
 ```
 register_admin(descriptor_id: byte_array)
