@@ -9,7 +9,6 @@ toc::[]
 
 ## Admin Operations
 
-
 ### register_admin(descriptor_id: byte_array)
 
 ----
@@ -41,5 +40,23 @@ A Filechain can only be disabled if there is at least another Filechain availabl
 ----
 Admin: Adds a Filechain to the Chromia node pool.
 ----
+
+## Admin Queries
+
+### list_filechain_applications()
+
+----
+Returns a list of current pending Filechain applications.
+----
+
+```json
+[
+  {
+    "brid: "89310132..",
+    "node_url": "https://my-node-url.com",
+    "source_code": "https://gitHub.com/test"
+  }
+]
+```
 
 # Filechain
