@@ -179,3 +179,22 @@ Returns a boolean of whether or not the user has an active voucher.
 ----
 
 # Filechain
+
+## Storage Operations
+
+### add_chunk_data(data: byte_array)
+
+----
+----
+
+## Storage Queries
+
+### get_file(hash: byte_array)
+
+----
+----
+
+### file_hash_exists(hash: byte_array)
+
+----
+----
