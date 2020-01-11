@@ -49,14 +49,28 @@ Admin: Adds a Filechain to the Chromia node pool.
 Returns a list of current pending Filechain applications.
 ----
 
-```json
+```
 [
   {
-    "brid: "89310132..",
+    "brid: "89310132",
     "node_url": "https://my-node-url.com",
     "source_code": "https://gitHub.com/test"
   }
 ]
 ```
+
+## Billing Operations
+
+### purchase_voucher(descriptor_id: byte_array, plan_to_use: text)
+
+----
+Purchases a new voucher for the user. 
+
+The user is eligible for a new voucher as long as the user doesn't have an active one, 
+or the active one is about to expire in a day.
+
+Two plans are available: COMMON and CHROMIA.
+
+----
 
 # Filechain
