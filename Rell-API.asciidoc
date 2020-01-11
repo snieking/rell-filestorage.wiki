@@ -110,11 +110,20 @@ Returns a boolean of whether or not the user has an active voucher.
 ### allocate_file(descriptor_id: byte_array, name, total_bytes: integer, plan_to_use: text)
 
 ----
+Allocates a file in the Filehub and verifies that the user has enough free storage on their 
+current voucher in order to complete the operation.
+
+It is also at this point that the selection of Filechain is done.
 ----
 
 ### allocate_chunk(descriptor_id: byte_array, name, hash: byte_array, chunk_size: integer, idx: integer)
 
 ----
+Allocates a chunk of the file, creates the entity that the Filechain uses to verify that the correct data is sent.
+
+The provided hash that is to be allocated, has to match the hash that the Filechain later calculates for the sent data.
+
+Chunk size has to be less than a megabyte.
 ----
 
 ## Storage Queries
@@ -122,41 +131,46 @@ Returns a boolean of whether or not the user has an active voucher.
 ### get_file_location(descriptor_id: byte_array, name)
 
 ----
+Returns the BRID of the Filechain where the user's file can be found.
 ----
 
 ### get_file_chunks(descriptor_id: byte_array, name)
 
 ----
+Returns all file chunk hashes of a stored file, each hash is also marked which index of the file bytes it is.
 ----
+
+```
+[
+  {
+    "hash": "1241...",
+    "idx": "0"
+  }
+]
+```
 
 ### get_file_names(descriptor_id: byte_array)
 
 ----
+Returns file names persisted by the user.
 ----
 
 ### get_allocated_bytes(descriptor_id: byte_array)
 
 ----
+Returns how many bytes the user has allocated.
 ----
 
 ### get_allocated_mb_in_filechain(brid: byte_array)
 
 ----
+Returns how many bytes are allocated in the Filechain.
 ----
 
 ### get_paid_allocated_mb_in_filechain(brid: byte_array, current_time: timestamp)
 
 ----
-----
-
-### get_files_belonging_to_active_voucher_in_brid_after_timestamp(brid: byte_array, stored_at: timestamp, current_time: timestamp, page_size: integer)
-
-----
-----
-
-### get_all_migratable_chunks_by_file(brid: byte_array, name, timestamp, current_time: timestamp)
-
-----
+Returns how many bytes are still paid for in the Filechain.
 ----
 
 ## Migration Operations
@@ -164,11 +178,14 @@ Returns a boolean of whether or not the user has an active voucher.
 ### migrate_file(descriptor_id: byte_array, name, timestamp, from_chain: byte_array)
 
 ----
+Migrates a file from a Filechain to another one. 
+The selection is done automatically from the active Filechains.
 ----
 
 ### mark_file_migrated(descriptor_id: byte_array, name, timestamp, from_chain: byte_array)
 
 ----
+Marks a file as migrated from a Filechain.
 ----
 
 ## Migration Queries
@@ -176,6 +193,19 @@ Returns a boolean of whether or not the user has an active voucher.
 ### get_active_filechain_for_hash_in_disabled_filechain(hash: byte_array, brid: byte_array)
 
 ----
+Returns a Filechain of a hash that previously existed in a now disabled Filechain.
+----
+
+### get_files_belonging_to_active_voucher_in_brid_after_timestamp(brid: byte_array, stored_at: timestamp, current_time: timestamp, page_size: integer)
+
+----
+Returns files stored by users with active voucher in Filechain after timestamp.
+----
+
+### get_all_migratable_chunks_by_file(brid: byte_array, name, timestamp, current_time: timestamp)
+
+----
+Returns all migrate-able chunks by file.
 ----
 
 # Filechain
@@ -185,16 +215,14 @@ Returns a boolean of whether or not the user has an active voucher.
 ### add_chunk_data(data: byte_array)
 
 ----
+Adds chunk data. The hash of the data is calculated, 
+and checked so that the hash has been allocated in the Filehub already, and also that the sizes matches.
 ----
 
 ## Storage Queries
 
-### get_file(hash: byte_array)
+### get_chunk(hash: byte_array)
 
 ----
-----
-
-### file_hash_exists(hash: byte_array)
-
-----
+Retrieves the chunk data of a provided hash.
 ----
