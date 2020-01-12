@@ -1,0 +1,121 @@
+:toc: macro
+:toc-title:
+:toclevels: 99
+# JavaScript & TypeScript Client
+
+toc::[]
+
+# Overview
+A client is available to make it easier for you to interact with the Filestorage dapp.
+
+The client is split up into different parts:
+* Filehub
+* FilechainAdministrator
+* FilehubAdministrator
+
+Normal users will only need to interact with the Filehub client. While power users who host their own Filechain will need to use the FilechainAdministrator. Owner of the Filehub also has a client to assist managing it.
+
+# Usage
+
+The client is published as a npm package, see [@snieking/fs-client](https://www.npmjs.com/package/@snieking/fs-client).
+
+# Filehub API
+
+## purchaseVoucher(user: User, plan: string)
+----
+Purchases a new voucher if possible.
+It is only possible to buy a new voucher when there is less than a day left on your current one.
+
+Available plans are CHROMIA and COMMON.
+----
+
+## storeFile(user: User, file: FsFile, options?: FileStoringOptions)
+----
+Stores a file. Contacts the Filehub and allocates a chunk, and then persists the data in the correct filechain.
+----
+
+## getUserFileNames(user: User)
+----
+Get file names stored by a user.
+----
+
+## getFileByName(user: User, name: string, options?: FileStoringOptions)
+----
+Retrieves a file by its name.
+----
+
+## downloadFileByName(user: User, name: string, path?: string, options?: FileStoringOptions)
+----
+Downloads a file by its name to the specified path (if provided),
+else it will just use the filename and the current path.
+----
+
+## getVouchers(user: User)
+----
+Retrieves all the vouchers for the specific user.
+----
+
+## hasActiveVoucher(user: User, plan: string)
+----
+Checks if the user has an active voucher.
+----
+
+## getAllocatedBytes(user: User)
+----
+Returns how many bytes the user has allocated.
+----
+
+## getBalance(user: User)
+----
+Returns the balance of the user.
+----
+
+# FilechainAdministrator API
+
+## sendCommonFilechainApplication(user: User, brid: string, nodeUrl: string, sourceCodeUrl: string)
+----
+Sends an application for a Filechain to join the pool of COMMON Filechains.
+----
+
+## requestPayment(user: User)
+----
+Requests payment for data stored in your Filechains.
+Data is only able to be paid out after it has been persisted for 30 days or more.
+----
+
+## migrateFilechain(user: User, fromBrid: string)
+----
+Migrates data stored in the Filechain to another one.
+----
+
+## disableFilechain(user: User, brid: string)
+----
+Disables a Filechain.
+----
+
+# FilehubAdministrator
+
+## registerAdmin(user: User)
+----
+Registers the admin user, this operation is only valid when there are no other admins.
+----
+
+## registerFilechain(user: User, rid: string)
+----
+Registers a filechain to persist files in.
+----
+
+## listFilechainApplications()
+----
+listFilechainApplications()
+----
+
+## approveCommonFilechainApplication(user: User, brid: string)
+----
+Approves a Filechain application.
+----
+
+## rejectCommonFilechainApplication(user: User, brid: string)
+----
+Rejects a Filechain application.
+----
