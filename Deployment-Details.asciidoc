@@ -1,0 +1,67 @@
+:toc: macro
+:toc-title:
+:toclevels: 99
+# Deployment Details
+
+toc::[]
+
+# Prerequisites
+* Postgres 10
+
+# Running a Filehub
+Open the Filehub Rell directory.
+
+```
+cd filehub/rell
+```
+
+Edit config such as keys, ports and e.t.c. in `config` **(optional)**.
+
+Run provided script to download Postchain and Rell Binaries.
+
+```
+./download-binaries.sh
+```
+
+Compile the blockchain.
+
+```
+./build.sh
+```
+
+Run the blockchain.
+
+```
+./run-node.sh
+```
+
+
+# Running a Filechain
+
+Open Filechain Rell directory.
+
+```
+cd filechain/rell
+```
+
+Edit config such as keys, ports and e.t.c. in `config` **(optional)**.
+
+Run provided script to download Postchain and Rell Binaries.
+
+```
+./download-binaries.sh
+```
+
+Edit and add Filehub BRID in `run.xml`. Filehub BRID is logged on start-up of the Filehub, but it can also be found in the compiled chain directory `filehub/rell/target/blockchains/1/brid.txt`.
+
+Compile the blockchain.
+
+```
+./build.sh
+```
+
+Run the blockchain.
+
+```
+./run-node.sh
+```
