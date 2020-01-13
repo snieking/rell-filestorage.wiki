@@ -1,7 +1,7 @@
 :toc: macro
 :toc-title:
 :toclevels: 99
-# JavaScript & TypeScript Client
+# JavaScript & TypeScript client
 
 toc::[]
 
