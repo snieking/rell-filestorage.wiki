@@ -34,6 +34,11 @@ Available plans are CHROMIA and COMMON.
 Stores a file. Contacts the Filehub and allocates a chunk, and then persists the data in the correct filechain.
 ----
 
+## removeFile(user: User, name: string, options?: FileStoringOptions)
+----
+Marks a file for removal, the chunks of the file are removed at the next Filechain migration.
+----
+
 ## getUserFileNames(user: User)
 ----
 Get file names stored by a user.
