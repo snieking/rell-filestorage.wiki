@@ -126,6 +126,12 @@ The provided hash that is to be allocated, has to match the hash that the Filech
 Chunk size has to be less than a megabyte.
 ----
 
+### deallocate_file(descriptor_id: byte_array, name)
+
+----
+De-allocates a file. The file won't be retrievable by the user, and the chunks will disappear the next time the Filechain is migrated.
+----
+
 ## Storage Queries
 
 ### get_file_location(descriptor_id: byte_array, name)
