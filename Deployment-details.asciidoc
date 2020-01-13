@@ -1,7 +1,7 @@
 :toc: macro
 :toc-title:
 :toclevels: 99
-# Deployment Details
+# Deployment details
 
 toc::[]
 
