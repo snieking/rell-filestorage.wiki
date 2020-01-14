@@ -124,3 +124,13 @@ Approves a Filechain application.
 ----
 Rejects a Filechain application.
 ----
+
+## reportFilechainOffline(user: User, brid: string)
+----
+Report a Filechain as offline.
+----
+
+## reportFilechainOnline(user: User, brid: string)
+----
+Report a Filechain as online.
+----
