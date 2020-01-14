@@ -25,7 +25,7 @@ Adds an application for adding a Filechain to the pool of Common nodes.
 ### reject_filechain_application(descriptor_id: byte_array, brid: byte_array)
 
 ----
-Admin: Rejects an application to add a Filechain to the common pool by its BRID.
+Rejects an application to add a Filechain to the common pool by its BRID.
 ----
 
 ### disable_filechain(descriptor_id: byte_array, rid: byte_array)
@@ -38,7 +38,19 @@ A Filechain can only be disabled if there is at least another Filechain availabl
 ### add_chromia_filechain(descriptor_id: byte_array, rid: byte_array)
 
 ----
-Admin: Adds a Filechain to the Chromia node pool.
+Adds a Filechain to the Chromia node pool.
+----
+
+### report_filechain_offline(descriptor_id: byte_array, brid: byte_array)
+
+----
+Reports a Filechain as offline, temporarily removing it from pool of active Filechains.
+----
+
+### report_filechain_online(descriptor_id: byte_array, brid: byte_array)
+
+----
+Reports a Filechain as online again, moving it back into service. A report of total downtime is also generated for tracking.
 ----
 
 ## Admin Queries
