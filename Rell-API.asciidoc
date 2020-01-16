@@ -167,11 +167,6 @@ Returns all file chunk hashes of a stored file, each hash is also marked which i
 ]
 ```
 
-### chunk_already_exists(descriptor_id: byte_array, name, hash: byte_array, chunk_size: integer, idx: integer)
-----
-Returns whether or not the chunk already is allocated.
-----
-
 ### get_file_names(descriptor_id: byte_array)
 
 ----
