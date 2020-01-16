@@ -146,10 +146,10 @@ De-allocates a file. The file won't be retrievable by the user, and the chunks w
 
 ## Storage Queries
 
-### get_file_location(descriptor_id: byte_array, name)
+### get_file_location(descriptor_id: byte_array, name, replica_chains: integer)
 
 ----
-Returns the BRID of the Filechain where the user's file can be found.
+Returns BRIDs of Filechains where the user's file can be found.
 ----
 
 ### get_file_chunks(descriptor_id: byte_array, name)
@@ -166,6 +166,11 @@ Returns all file chunk hashes of a stored file, each hash is also marked which i
   }
 ]
 ```
+
+### chunk_already_exists(descriptor_id: byte_array, name, hash: byte_array, chunk_size: integer, idx: integer)
+----
+Returns whether or not the chunk already is allocated.
+----
 
 ### get_file_names(descriptor_id: byte_array)
 
